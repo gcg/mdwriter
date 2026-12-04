@@ -180,7 +180,7 @@ code=$$("$$adb" -s "$$serial" shell dumpsys package "$(PKG)" | tr -d '\r' | sed 
 printf "$(G)Installed$(N) $(PKG) $$ver (versionCode $$code)\n"
 endef
 
-.PHONY: help install install-debug run run-debug apk debug-apk test lint format check clean \
+.PHONY: help install install-debug run run-debug apk bundle debug-apk test lint format check clean \
         keystore keystore-info devices pair connect emulator logcat uninstall uninstall-debug \
         backup-notes doctor env-check test-device
 
@@ -219,6 +219,11 @@ apk: env-check keystore ## Build the signed, optimized release APK without insta
 	@$(GRADLE) :$(MODULE):assembleRelease
 	@printf "$(G)APK:$(N) %s (%s)\n" "$(CURDIR)/$(RELEASE_APK)" "$$(du -h "$(RELEASE_APK)" | cut -f1 | tr -d ' ')"
 	@[ ! -x "$(BUILD_TOOLS)/apksigner" ] || "$(BUILD_TOOLS)/apksigner" verify --print-certs "$(RELEASE_APK)" | grep -m 2 -e 'DN:' -e 'SHA-256'
+
+bundle: env-check keystore ## Build the signed release App Bundle (.aab) for the Play Store; prints its path
+	@$(GRADLE) :$(MODULE):bundleRelease
+	@aab="$(MODULE)/build/outputs/bundle/release/$(MODULE)-release.aab"; \
+	printf "$(G)AAB:$(N) %s (%s)\n" "$(CURDIR)/$$aab" "$$(du -h "$$aab" | cut -f1 | tr -d ' ')"
 
 debug-apk: env-check ## Build the debug APK without installing; prints its path
 	@$(GRADLE) :$(MODULE):assembleDebug

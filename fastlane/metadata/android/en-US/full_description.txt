@@ -1,0 +1,29 @@
+mdwriter is a calm place to write. Open it and start typing. Your notes are plain Markdown files, saved as you write, and they never leave your phone unless you share them.
+
+<b>Markdown you can see, but that stays out of the way</b>
+• Headings grow and bold turns bold as you type. Markers like # and ** turn grey instead of disappearing, so your text stays plain Markdown you can open anywhere.
+• Swipe left for a clean, rendered preview.
+• Select text for a small formatting pill: bold, italic, headings, links, code and more.
+• Tap a task box to tick it off.
+
+<b>Made for writing</b>
+• Focus mode fades everything except the sentence or paragraph you are on.
+• Typewriter scrolling keeps the line you are writing in the middle of the screen.
+• Optional word count, find and replace, and undo/redo.
+• Three typefaces made for writing (Duo, Quattro and Mono) and six text sizes.
+• Light, dark and pure-black themes.
+• Keyboard shortcuts with a hardware keyboard.
+• On tablets and wide windows the library stays open beside your text.
+
+<b>Your files, your folders</b>
+• Swipe right for the library: search and folders.
+• Keep notes inside the app, or link any folder on your phone and edit the files right there.
+• Open .md and .txt files from other apps, share a note, or export every note as a zip.
+• No Save button: every word is saved as you type, and each note reopens exactly where you left off.
+
+<b>Private by design</b>
+• No permissions. The app does not ask for internet, storage or contacts.
+• No network access at all. The preview is rendered on your phone.
+• No accounts, no ads, no analytics, no crash reporting.
+
+mdwriter is free. The source code is on GitHub: https://github.com/gcg/mdwriter
