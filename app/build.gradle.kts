@@ -57,7 +57,7 @@ val keystoreProps: Properties? =
 android {
     namespace = "dev.mdwriter"
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 2 } // Compose 1.13 (BOM 2026.12) needs 37.1+
     }
 
     defaultConfig {
