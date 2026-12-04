@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Play Store art. Rendered by render.sh with headless Chrome: render.html#kind|image|caption|theme -->
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Duo; src: url(../../docs/fonts/duo_regular.ttf); font-weight: 400; }
+@font-face { font-family: Duo; src: url(../../docs/fonts/duo_bold.ttf); font-weight: 700; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: Duo, monospace; }
+body.light { background: #f7f7f7; color: #1a1a1a; }
+body.dark { background: #161616; color: #e6e6e6; }
+.muted { color: #9a9a9a; }
+
+/* 512x512 icon: the adaptive icon's visible 72dp of the 108dp canvas, full bleed (Play rounds the corners). */
+.icon svg { display: block; width: 100vw; height: 100vh; }
+
+/* 1080x1920 phone screenshot */
+.shot { display: flex; flex-direction: column; align-items: center; height: 100%; }
+.shot h1 { font-size: 64px; line-height: 1.2; text-align: center; margin: 150px 80px 90px; font-weight: 700; }
+.shot h1::before { content: "# "; color: #9a9a9a; font-weight: 400; font-size: .6em; vertical-align: middle; }
+.shot .frame { width: 640px; border-radius: 48px; overflow: hidden; box-shadow: 0 0 0 14px #111, 0 40px 80px rgb(0 0 0 / .25); }
+.shot img { display: block; width: 100%; }
+.dark .shot .frame { box-shadow: 0 0 0 14px #3a3a3a, 0 40px 80px rgb(0 0 0 / .5); }
+
+/* 1024x500 feature graphic */
+.feature { display: flex; align-items: center; gap: 64px; height: 100%; padding: 0 96px; box-sizing: border-box; }
+.feature svg { width: 220px; height: 220px; border-radius: 48px; flex: none; box-shadow: 0 12px 40px rgb(0 0 0 / .12); }
+.feature h1 { font-size: 92px; margin: 0 0 12px; }
+.feature p { font-size: 32px; margin: 0; line-height: 1.35; }
+</style>
+<body>
+<template id="mark">
+<svg viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="108" height="108" fill="#F7F7F7"/>
+  <path fill="#9A9A9A" d="M35.75,37H35.75A1.25,1.25 0,0 1 37,38.25V49.75A1.25,1.25 0,0 1 35.75,51H35.75A1.25,1.25 0,0 1 34.5,49.75V38.25A1.25,1.25 0,0 1 35.75,37Z M40.75,37H40.75A1.25,1.25 0,0 1 42,38.25V49.75A1.25,1.25 0,0 1 40.75,51H40.75A1.25,1.25 0,0 1 39.5,49.75V38.25A1.25,1.25 0,0 1 40.75,37Z M33.25,40.5H43.75A1.25,1.25 0,0 1 45,41.75V41.75A1.25,1.25 0,0 1 43.75,43H33.25A1.25,1.25 0,0 1 32,41.75V41.75A1.25,1.25 0,0 1 33.25,40.5Z M33.25,45.5H43.75A1.25,1.25 0,0 1 45,46.75V46.75A1.25,1.25 0,0 1 43.75,48H33.25A1.25,1.25 0,0 1 32,46.75V46.75A1.25,1.25 0,0 1 33.25,45.5Z"/>
+  <path fill="#1A1A1A" d="M51.25,39.5H73.75A2.25,2.25 0,0 1 76,41.75V45.75A2.25,2.25 0,0 1 73.75,48H51.25A2.25,2.25 0,0 1 49,45.75V41.75A2.25,2.25 0,0 1 51.25,39.5Z M51,55H72A2,2 0,0 1 74,57V57A2,2 0,0 1 72,59H51A2,2 0,0 1 49,57V57A2,2 0,0 1 51,55Z M51,63H62A2,2 0,0 1 64,65V65A2,2 0,0 1 62,67H51A2,2 0,0 1 49,65V65A2,2 0,0 1 51,63Z"/>
+  <path fill="#00B2FF" d="M68.25,60H68.25A1.25,1.25 0,0 1 69.5,61.25V68.75A1.25,1.25 0,0 1 68.25,70H68.25A1.25,1.25 0,0 1 67,68.75V61.25A1.25,1.25 0,0 1 68.25,60Z"/>
+</svg>
+</template>
+<script>
+const [kind, img, caption, theme] = decodeURIComponent(location.hash.slice(1)).split('|');
+const mark = document.getElementById('mark').innerHTML;
+document.body.className = theme || 'light';
+document.body.innerHTML =
+  kind === 'icon' ? `<div class="icon">${mark}</div>` :
+  kind === 'feature' ? `<div class="feature">${mark}<div><h1>mdwriter</h1><p class="muted">A quiet, private<br>Markdown editor</p></div></div>` :
+  `<div class="shot"><h1>${caption}</h1><div class="frame"><img src="shots/${img}"></div></div>`;
+</script>
